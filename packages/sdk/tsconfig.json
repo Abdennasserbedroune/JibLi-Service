@@ -1,0 +1,14 @@
+{
+  "extends": "@jibli/config/tsconfig",
+  "compilerOptions": {
+    "composite": true,
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  "include": [
+    "*.ts",
+    "index.ts"
+  ],
+  "exclude": ["node_modules"]
+}
