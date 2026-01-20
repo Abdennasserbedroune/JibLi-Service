@@ -1,6 +1,27 @@
 # JibLi-Service 🚗🧹🔧
 
+> ✅ **Milestone 1 Complete** - Production-ready core: DB schema + RLS + Typed SDK + UI
+
 Plateforme de services à la demande au Maroc - "Uber for services"
+
+## 🚀 Quick Start (5 Commands)
+
+```bash
+npm install                           # 1. Install dependencies
+supabase start                        # 2. Start Supabase
+supabase db push                      # 3. Apply migrations
+supabase functions deploy jobs-create # 4. Deploy Edge Functions
+supabase functions deploy offers-accept
+supabase functions deploy jobs-transition
+npm run dev                           # 5. Start dev server
+```
+
+**Then visit:**
+- Customer app: http://localhost:3000/app/jobs
+- Provider app: http://localhost:3000/pro/offers
+- Supabase Studio: http://localhost:54323
+
+📖 **Detailed guides**: See [QUICKSTART.md](./QUICKSTART.md) | [MILESTONE1_SETUP.md](./MILESTONE1_SETUP.md)
 
 ## 📋 Table des matières
 
@@ -15,6 +36,26 @@ Plateforme de services à la demande au Maroc - "Uber for services"
 ## Présentation
 
 JibLi-Service est une marketplace de services à la demande inspirée d'Uber, permettant aux clients de trouver des prestataires de confiance pour divers services (lavage de voiture, plomberie, nettoyage, etc.) au Maroc.
+
+### ✅ Milestone 1: COMPLETE
+
+**Delivered**:
+- ✅ Complete database schema (13 tables, 5 enums)
+- ✅ Row-Level Security (40+ policies)
+- ✅ SQL functions for privileged operations (atomic, state machine)
+- ✅ Edge Functions (jobs-create, offers-accept, jobs-transition)
+- ✅ Typed SDK with real implementations (no stubs)
+- ✅ Customer jobs page (loading/error/empty states)
+- ✅ Provider offers page (countdown timers, accept/decline)
+- ✅ Production-ready architecture (RLS + outbox pattern + audit trail)
+
+**Documentation**:
+- 📖 [QUICKSTART.md](./QUICKSTART.md) - 5-minute setup
+- 📖 [MILESTONE1_SETUP.md](./MILESTONE1_SETUP.md) - Detailed setup
+- 📖 [MILESTONE1_SUMMARY.md](./MILESTONE1_SUMMARY.md) - Implementation details
+- 📖 [TESTING.md](./TESTING.md) - Test suites
+- 📖 [CHECKLIST.md](./CHECKLIST.md) - Acceptance criteria
+- 📖 [DELIVERY.md](./DELIVERY.md) - Delivery report
 
 ### Fonctionnalités principales
 

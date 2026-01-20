@@ -21,6 +21,9 @@
  * const offer = await offers.accept('offer-id');
  */
 
+// Client initialization
+export * from './client';
+
 // API Methods
 export * from './sdk';
 
