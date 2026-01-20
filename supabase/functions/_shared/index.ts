@@ -23,18 +23,21 @@ export function createEdgeClient() {
 export function createErrorResponse(
   code: string,
   message: string,
-  status: number = 400
+  status: number = 400,
+  details?: Record<string, unknown>
 ): Response {
   return new Response(
     JSON.stringify({
       error: {
         code,
         message,
+        ...(details && { details }),
       },
     }),
     {
       status,
       headers: {
+        ...corsHeaders,
         'Content-Type': 'application/json',
       },
     }
@@ -52,10 +55,32 @@ export function createSuccessResponse<T>(data: T, status: number = 200): Respons
     {
       status,
       headers: {
+        ...corsHeaders,
         'Content-Type': 'application/json',
       },
     }
   )
+}
+
+/**
+ * Extract user from request authorization header
+ */
+export async function getUserFromRequest(req: Request) {
+  const authHeader = req.headers.get('Authorization')
+  if (!authHeader) {
+    throw new Error('Missing authorization header')
+  }
+  
+  const token = authHeader.replace('Bearer ', '')
+  const supabase = createEdgeClient()
+  
+  const { data: { user }, error } = await supabase.auth.getUser(token)
+  
+  if (error || !user) {
+    throw new Error('Invalid or expired token')
+  }
+  
+  return user
 }
 
 /**
